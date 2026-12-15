@@ -1,0 +1,693 @@
+<!-- мой промпт:создай мне сайт html, на тему музыкальные инструменты казахстана, , блоков, история,  черная тема, со вставками фото инструментов, отправь ввиде кода :) -->
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Музыкальные инструменты Казахстана</title>
+    <style>
+      :root {
+        /* Палитра */
+        --purple: #392f5a;
+        --orange: #ff8811;
+        --yellow: #f4d06f;
+        --cream: #fff8f0;
+        --teal: #9dd9d2;
+
+        /* Тёмные фоны на основе фиолетового */
+        --bg: #1a1530;
+        --bg2: #211a3b;
+        --card: #2a2247;
+        --line: #392f5a;
+
+        --text: #fff8f0;
+        --text2: rgba(255, 248, 240, 0.82);
+        --muted: #9dd9d2;
+        --accent: #f4d06f;
+        --hot: #ff8811;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: Georgia, 'Times New Roman', serif;
+        line-height: 1.7;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Навигация */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(11, 11, 13, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+      }
+      .logo {
+        color: var(--gold);
+        font-size: 1.15rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      nav ul {
+        display: flex;
+        gap: 26px;
+        list-style: none;
+        font-family: Arial, sans-serif;
+        font-size: 0.9rem;
+      }
+      nav ul a {
+        color: var(--muted);
+        transition: 0.2s;
+      }
+      nav ul a:hover {
+        color: var(--gold);
+      }
+
+      /* Герой */
+      .hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        background: radial-gradient(
+            circle at 50% 30%,
+            rgba(212, 168, 75, 0.12),
+            transparent 55%
+          ),
+          var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .hero small {
+        color: var(--gold);
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        font-size: 0.8rem;
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 6vw, 4.2rem);
+        margin: 18px 0;
+        line-height: 1.15;
+        font-weight: normal;
+      }
+      .hero h1 span {
+        color: var(--gold);
+      }
+      .hero p {
+        max-width: 640px;
+        margin: 0 auto 32px;
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 13px 32px;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        font-family: Arial, sans-serif;
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: 0.25s;
+      }
+      .btn:hover {
+        background: var(--gold);
+        color: #000;
+      }
+
+      section {
+        padding: 90px 0;
+      }
+      .title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+      .title h2 {
+        font-size: 2.1rem;
+        font-weight: normal;
+      }
+      .title .bar {
+        width: 60px;
+        height: 2px;
+        background: var(--gold);
+        margin: 16px auto 0;
+      }
+
+      /* История */
+      #history {
+        background: var(--bg2);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .history-text {
+        max-width: 780px;
+        margin: 0 auto 50px;
+        color: #c9c7c2;
+        text-align: center;
+      }
+      .timeline {
+        position: relative;
+        max-width: 780px;
+        margin: 0 auto;
+        padding-left: 30px;
+        border-left: 1px solid var(--line);
+      }
+      .t-item {
+        position: relative;
+        margin-bottom: 34px;
+      }
+      .t-item::before {
+        content: '';
+        position: absolute;
+        left: -37px;
+        top: 8px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 0 4px var(--bg2);
+      }
+      .t-item h3 {
+        color: var(--gold);
+        font-weight: normal;
+        font-size: 1.15rem;
+      }
+      .t-item p {
+        color: var(--muted);
+      }
+
+      /* Карточки инструментов */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 26px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        transition: 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: var(--gold);
+      }
+      .photo {
+        height: 240px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #202028, #111115);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .photo .ph {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: var(--muted);
+        font-family: Arial, sans-serif;
+        font-size: 0.85rem;
+        gap: 8px;
+      }
+      .photo .ph b {
+        font-size: 2.6rem;
+        color: var(--gold);
+        font-weight: normal;
+      }
+      .card-body {
+        padding: 24px;
+      }
+      .tag {
+        display: inline-block;
+        font-family: Arial, sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-bottom: 8px;
+      }
+      .card h3 {
+        font-weight: normal;
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      /* Крупный блок: домбра */
+      .feature {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        border: 1px solid var(--line);
+        background: var(--card);
+        margin-bottom: 40px;
+      }
+      .feature .photo {
+        height: 100%;
+        min-height: 360px;
+      }
+      .feature .card-body {
+        padding: 44px;
+        align-self: center;
+      }
+      .feature h3 {
+        font-size: 2rem;
+      }
+      .facts {
+        display: flex;
+        gap: 28px;
+        margin-top: 22px;
+        font-family: Arial, sans-serif;
+      }
+      .facts div {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .facts strong {
+        display: block;
+        color: var(--gold);
+        font-size: 1.4rem;
+        font-family: Georgia, serif;
+        font-weight: normal;
+      }
+
+      /* Цитата */
+      .quote {
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto;
+        font-size: 1.5rem;
+        font-style: italic;
+        color: #d8d6d0;
+      }
+      .quote span {
+        display: block;
+        margin-top: 16px;
+        font-size: 0.95rem;
+        color: var(--gold);
+        font-style: normal;
+        font-family: Arial, sans-serif;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 40px 0;
+        text-align: center;
+        color: var(--muted);
+        font-family: Arial, sans-serif;
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 800px) {
+        nav ul {
+          display: none;
+        }
+        .feature {
+          grid-template-columns: 1fr;
+        }
+        .feature .card-body {
+          padding: 28px;
+        }
+        section {
+          padding: 60px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#top" class="logo">Дала Сазы</a>
+          <ul>
+            <li><a href="#history">История</a></li>
+            <li><a href="#main">Главный инструмент</a></li>
+            <li><a href="#instruments">Инструменты</a></li>
+            <li><a href="#about">О традиции</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ГЕРОЙ -->
+    <div class="hero" id="top">
+      <div class="container">
+        <small>Қазақ музыкасы</small>
+        <h1>Музыкальные инструменты <span>Казахстана</span></h1>
+        <p>
+          Звуки степи, которые кочевники несли сквозь века: от домбры и кобыза
+          до сыбызгы и жетыгена.
+        </p>
+        <a href="#instruments" class="btn">Смотреть инструменты</a>
+      </div>
+    </div>
+
+    <!-- ИСТОРИЯ -->
+    <section id="history">
+      <div class="container">
+        <div class="title">
+          <h2>История</h2>
+          <div class="bar"></div>
+        </div>
+        <p class="history-text">
+          Музыка всегда была частью жизни кочевников: она сопровождала праздники
+          и обряды, передавала память о предках и героях. Основой казахской
+          традиции стала устная культура: песни, кюи и эпос хранились в памяти
+          акынов, жырау и кюйши и передавались от учителя к ученику.
+        </p>
+        <div class="timeline">
+          <div class="t-item">
+            <h3>Древние истоки</h3>
+            <p>
+              Первые музыкальные традиции на территории современного Казахстана
+              связаны с культурой саков, гуннов и тюркских племён. Тюркские
+              народы дали начало многим струнным и духовым инструментам.
+            </p>
+          </div>
+          <div class="t-item">
+            <h3>Эпоха Тюркских каганатов</h3>
+            <p>
+              Формируется культ кобыза: считалось, что он связан с миром духов,
+              а его игра обладала особой силой. Таким инструментом пользовались
+              шаманы-баксы.
+            </p>
+          </div>
+          <div class="t-item">
+            <h3>Казахское ханство</h3>
+            <p>
+              Расцветает искусство акынов, жырау и кюйши. Домбра становится
+              главным инструментом народа, а жанр кюя достигает высокого
+              мастерства.
+            </p>
+          </div>
+          <div class="t-item">
+            <h3>XIX век: золотой век кюя</h3>
+            <p>
+              Творят великие кюйши, такие как Курмангазы, Даулеткерей, Динара
+              Асанова. Их кюи сохранились до наших дней и считаются вершиной
+              казахской инструментальной музыки.
+            </p>
+          </div>
+          <div class="t-item">
+            <h3>XX век</h3>
+            <p>
+              Появляются профессиональные оркестры народных инструментов.
+              Основателем такого оркестра стал Ахмет Жубанов: инструменты были
+              усовершенствованы, а музыка получила нотную запись.
+            </p>
+          </div>
+          <div class="t-item">
+            <h3>Наше время</h3>
+            <p>
+              Традиционные инструменты звучат на сценах мира, в современных
+              обработках и фольк-проектах, а Казахстан бережно сохраняет
+              музыкальное наследие.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ГЛАВНЫЙ ИНСТРУМЕНТ -->
+    <section id="main">
+      <div class="container">
+        <div class="title">
+          <h2>Один из самых главных:</h2>
+          <div class="bar"></div>
+        </div>
+        <div class="feature">
+          <div class="photo">
+            <img
+              src="https://taran-musey.kz/wp-content/uploads/2022/06/dombra-kartinka.jpg"
+              alt="Домбра"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+            />
+            <div class="ph">
+              <b>♪</b
+              >https://taran-musey.kz/wp-content/uploads/2022/06/dombra-kartinka.jpg
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="tag">Струнный · щипковый</span>
+            <h3>Домбра</h3>
+            <p>
+              Национальный инструмент казахов. У неё две струны и длинный гриф с
+              ладами, корпус обычно грушевидной формы. Звук домбры сопровождает
+              кюи, песни и выступления акынов. Играют, ударяя по струнам
+              пальцами и совершая плавные движения всей рукой.
+            </p>
+            <div class="facts">
+              <div><strong>2</strong>струны</div>
+              <div><strong>20</strong>перне(лады)</div>
+              <div><strong>2 типа игры</strong>типа: щипковая и «шертпе»</div>
+              <div><strong>XIX</strong>век расцвета кюя</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИНСТРУМЕНТЫ -->
+    <section
+      id="instruments"
+      style="
+        background: var(--bg2);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      "
+    >
+      <div class="container">
+        <div class="title">
+          <h2>Другие инструменты</h2>
+          <div class="bar"></div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="photo">
+              <img
+                src="https://qazaqconcert.kz/img/artists/96806f0fd185d05fbabf25fd1c79361c.png"
+                alt="Кобыз"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="ph">
+                <b>♪</b
+                >https://qazaqconcert.kz/img/artists/96806f0fd185d05fbabf25fd1c79361c.png
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="tag">Струнный · смычковый</span>
+              <h3>Кобыз</h3>
+              <p>
+                Древний смычковый инструмент с двумя струнами из конского
+                волоса. Связан с шаманской традицией и считается священным; его
+                звук называют голосом предков. Легенда связывает его создание с
+                Коркытом.
+              </p>
+              <div><strong>2</strong> струны</div>
+              <div><strong>игра</strong> осуществается смычком</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="photo">
+              <img
+                src="https://e-history.kz/storage/tmp/resize/news/1200_0_QDXB50izYu7wLAGk2w2VrdlWV7OyvqgxOqA6mrdY.png"
+                alt="Сыбызгы"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="ph"><b>♪</b>img/sybyzgy.jpg</div>
+            </div>
+            <div class="card-body">
+              <span class="tag">Духовой</span>
+              <h3>Сыбызгы</h3>
+              <p>
+                Продольная деревянная флейта с мягким, певучим тембром. Обычно
+                её делают из полого стебля растения или дерева. Звучит как голос
+                степного ветра и часто сопровождает кюи и лирические напевы.
+              </p>
+              <div><strong>от 4 до 6 </strong> отверстий</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="photo">
+              <img
+                src="https://qazaqconcert.kz/img/artists/bf936e70d6345cb0c4c844728d80ed14.png"
+                alt="Жетыген"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="ph"><b>♪</b>img/zhetygen.jpg</div>
+            </div>
+            <div class="card-body">
+              <span class="tag">Струнный · щипковый</span>
+              <h3>Жетыген</h3>
+              <p>
+                Древняя казахская арфа-цитра с семью струнами (название связано
+                с числом «жеты» — семь). Струны поддерживаются подвижными
+                подставками, поэтому звук получается чистым и глубоким.
+              </p>
+            </div>
+            <div><strong>от 7,14,21 </strong> до 23 струн</div>
+          </div>
+
+          <div class="card">
+            <div class="photo">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSailsqQ_jENnhttLcEjROtLeXZK5zFdP9fNsh8F4pNSg&s=10"
+                alt="Шанкобыз"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="ph"><b>♪</b>img/shankobyz.jpg</div>
+            </div>
+            <div class="card-body">
+              <span class="tag">Язычковый · губной</span>
+              <h3>Шанкобыз</h3>
+              <p>
+                Небольшой губной инструмент: металлическая пластина-язычок
+                вибрирует во рту, а рот служит резонатором. Звучит необычно и
+                таинственно, раньше использовался в обрядах.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="photo">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkIhGtghlixONSsQ0ARl1_1c2pcIVR-RSgcbBX5AR3DQ&s=10"
+                alt="Керней"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="ph"><b>♪</b>img/kernei.jpg</div>
+            </div>
+            <div class="card-body">
+              <span class="tag">Духовой · труба</span>
+              <h3>Керней</h3>
+              <p>
+                Большая медная труба с мощным, гулким звуком. Раньше её слышали
+                на больших собраниях и в военных походах, она подавала сигналы и
+                созывала людей.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="photo">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjXtMdZDoUuE08aBpaj43JUdEr5t1ronPyW3nKofFfHQ&s=10"
+                alt="Сазсырнай"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="ph"><b>♪</b>img/sazsyrnai.jpg</div>
+            </div>
+            <div class="card-body">
+              <span class="tag">Духовой · глиняный</span>
+              <h3>Сазсырнай</h3>
+              <p>
+                Глиняный духовой инструмент типа окарины с мягким, немного
+                приглушённым звуком. Один из древнейших духовых инструментов
+                региона.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="photo">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjmohiHRRfGfPoaJteyxY7_PkaYhn98NeSTAy427HrQw&s=10"
+                alt="Асатаяк"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="ph"><b>♪</b>img/asatayak.jpg</div>
+            </div>
+            <div class="card-body">
+              <span class="tag">Ударный</span>
+              <h3>Асатаяк</h3>
+              <p>
+                Ритмичный инструмент в виде посоха с металлическими подвесками.
+                Раньше его использовали баксы в обрядах, а звон подвесок задаёт
+                ритм.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="photo">
+              <img
+                src="https://images.satu.kz/105752650_dauylpaz-srednij.jpg"
+                alt="Даулпаз"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="ph"><b>♪</b>img/dauylpaz.jpg</div>
+            </div>
+            <div class="card-body">
+              <span class="tag">Ударный · барабан</span>
+              <h3>Даулпаз</h3>
+              <p>
+                Небольшой барабан, который раньше использовался в военных
+                походах для подачи сигналов. Сегодня применяется в оркестрах
+                народных инструментов.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- О ТРАДИЦИИ -->
+    <section id="about">
+      <div class="container">
+        <div class="title">
+          <h2>О традиции</h2>
+          <div class="bar"></div>
+        </div>
+        <p class="quote">
+          «Кюй — это душа народа, рассказанная без слов а музыкой».
+          <span>Казахское достояние</span>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        · Музыкальные инструменты Казахстана · Сайт создан для ознакомления с
+        казахскими, национальными инструментами
+      </div>
+    </footer>
+  </body>
+</html>
